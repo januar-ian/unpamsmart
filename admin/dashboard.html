@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Unpam Smart</title>
+  <link rel="icon" type="image/x-icon" href="../img/favicon.ico"><link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar Navigation -->
+    <aside class="side" id="side"></aside>
+
+    <!-- Main Content Area -->
+    <div class="main">
+      <header class="topbar noprint">
+        <button class="burger" onclick="document.getElementById('side').classList.toggle('open')"><span data-icon="menu" data-size="24"></span></button>
+        <h2 id="title"></h2>
+      </header>
+
+      <div id="view" class="view"></div>
+    </div>
+  </div>
+
+  <!-- External Scripts -->
+  <script src="../assets/js/seed-data.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/icons.js"></script>
+    <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/payment.js"></script>
+  <script src="../assets/js/xlsx-lite.js"></script>
+    <script src="../assets/js/pdf-lite.js"></script>
+  <script src="../assets/js/catalog.js"></script>
+    <script src="../assets/js/admin.js"></script>
+
+  <!-- Script Initialization -->
+  <script>
+    Dash.init('admin', Admin.menu);
+  </script>
+</body>
+</html>

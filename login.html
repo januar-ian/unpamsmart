@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Unpam Smart</title>
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico"><link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="authbox">
+    <div class="card">
+      <a href="index.html" class="logo big"><span class="brand"><img class="logo-img" src="img/logo-unpam.png" alt="Logo Unpam"><span>Unpam <b>Smart</b></span></span></a>
+      <h2 style="margin-top: 10px;">Masuk ke Akun</h2>
+
+      <div class="pills">
+        <button class="pill" data-r="admin">Admin</button>
+        <button class="pill" data-r="guru">Guru</button>
+        <button class="pill on" data-r="siswa">Siswa</button>
+      </div>
+
+      <div id="msg"></div>
+
+      <form id="f">
+        <label class="fl">
+          Username
+          <input id="u" autocomplete="username">
+        </label>
+        <label class="fl">
+          Password
+          <input id="p" type="password" autocomplete="current-password">
+        </label>
+        <button class="btn" style="width: 100%;">Masuk</button>
+      </form>
+
+      <p style="margin-top: 12px; font-size: .9rem;">
+        Belum punya akun? <a href="register.html" style="color: var(--blue); font-weight: 600;">Daftar sebagai siswa</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/seed-data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <script>
+    let role = 'siswa';
+    const msg = $('#msg');
+    const pills = document.querySelectorAll('.pill');
+
+    const setRole = (r) => {
+      role = r;
+      pills.forEach(b => b.classList.toggle('on', b.dataset.r === r));
+    };
+
+    pills.forEach(b => b.onclick = () => setRole(b.dataset.r));
+
+    if (location.search.includes('denied')) {
+      msg.className = 'alert bad';
+      msg.textContent = 'Akses ditolak. Silakan login dengan role yang sesuai.';
+    }
+
+    $('#f').onsubmit = (e) => {
+      e.preventDefault();
+      const err = Auth.login($('#u').value.trim(), $('#p').value, role);
+      if (err) {
+        msg.className = 'alert bad';
+        msg.textContent = err;
+        return;
+      }
+      location.href = role + '/dashboard.html' + (role === 'siswa' && sessionStorage.getItem('pe') ? '#kursus' : '');
+    };
+  </script>
+</body>
+</html>
